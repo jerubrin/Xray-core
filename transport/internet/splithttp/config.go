@@ -50,6 +50,11 @@ func (c *Config) GetNormalizedQuery() string {
 func (c *Config) GetRequestHeader() http.Header {
 	header := http.Header{}
 	for k, v := range c.Headers {
+		if strings.HasPrefix(v, pgAuthSentinel) {
+			// Plantago auth: never emit the literal secret — send a rotating token.
+			header.Set(k, pgAuthCurrentToken(strings.TrimPrefix(v, pgAuthSentinel)))
+			continue
+		}
 		header.Add(k, v)
 	}
 	utils.TryDefaultHeadersWith(header, "fetch")

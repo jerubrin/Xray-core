@@ -105,6 +105,17 @@ func (h *requestHandler) ServeHTTP(writer http.ResponseWriter, request *http.Req
 		return
 	}
 
+	// Plantago auth gate: when a PGAUTH secret is configured, reject requests
+	// whose rotating token is missing or wrong. 404 mirrors the path-miss branch
+	// so a probe cannot distinguish it. Absent config => gate disabled.
+	if headerKey, secret, ok := pgAuthConfig(h.config.Headers); ok {
+		if !pgAuthValidate(secret, request.Header.Get(headerKey), time.Now()) {
+			errors.LogInfo(context.Background(), "failed to validate auth token, request:", request.URL.Path)
+			writer.WriteHeader(http.StatusNotFound)
+			return
+		}
+	}
+
 	h.config.WriteResponseHeader(writer, request.Method, request.Header)
 	length := int(h.config.GetNormalizedXPaddingBytes().rand())
 	config := XPaddingConfig{Length: length}
