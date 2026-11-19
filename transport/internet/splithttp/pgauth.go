@@ -1,6 +1,6 @@
 package splithttp
 
-// Plantago per-request auth (pgauth) — a fork-local gate that stops stock
+// Boost VPN per-request auth (pgauth) — a fork-local gate that stops stock
 // third-party clients (v2rayNG, nekoray, …) from using an extracted config
 // even when they hold valid REALITY keys and the VLESS UUID.
 //

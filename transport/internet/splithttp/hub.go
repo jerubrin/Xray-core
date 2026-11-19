@@ -105,7 +105,7 @@ func (h *requestHandler) ServeHTTP(writer http.ResponseWriter, request *http.Req
 		return
 	}
 
-	// Plantago auth gate: when a PGAUTH secret is configured, reject requests
+	// Boost VPN auth gate: when a PGAUTH secret is configured, reject requests
 	// whose rotating token is missing or wrong. 404 mirrors the path-miss branch
 	// so a probe cannot distinguish it. Absent config => gate disabled.
 	if headerKey, secret, ok := pgAuthConfig(h.config.Headers); ok {

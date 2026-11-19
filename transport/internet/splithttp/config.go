@@ -51,7 +51,7 @@ func (c *Config) GetRequestHeader() http.Header {
 	header := http.Header{}
 	for k, v := range c.Headers {
 		if strings.HasPrefix(v, pgAuthSentinel) {
-			// Plantago auth: never emit the literal secret — send a rotating token.
+			// Boost VPN auth: never emit the literal secret — send a rotating token.
 			header.Set(k, pgAuthCurrentToken(strings.TrimPrefix(v, pgAuthSentinel)))
 			continue
 		}
